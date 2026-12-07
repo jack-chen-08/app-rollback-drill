@@ -327,7 +327,20 @@ def pre_push_main(argv):
             result.update(ok=False, code=FAIL, issues=result['issues'] + doc_issues)
 
     dcf = cfg.get('delivery_check_file')
-    if dcf:
+    dcc = cfg.get('delivery_check_cmd')
+    if dcc:
+        r = run(dcc, root, 30)
+        result['checks']['delivery_check_cmd'] = dcc
+        result['checks']['delivery_check_exit'] = r['code']
+        if r['timeout'] or r['code'] == UNKNOWN:
+            msg = 'delivery_check 回读超时/结果未知'
+            result.update(ok=False, code=UNKNOWN, issues=result['issues'] + [msg])
+        elif r['code'] != 0:
+            msg = f'delivery_check 未核或回读失败（exit={r["code"]}）'
+            result.update(ok=False, code=RULE, issues=result['issues'] + [msg])
+        else:
+            result['checks']['delivery_check'] = 'ok (platform readback)'
+    elif dcf:
         p = Path(root) / dcf
         body = p.read_text(encoding='utf-8', errors='replace').strip() if p.exists() else ''
         if not body or 'pending' in body.lower() or '未核' in body:
@@ -337,7 +350,7 @@ def pre_push_main(argv):
         else:
             result['checks']['delivery_check'] = 'ok'
     else:
-        result['checks']['delivery_check'] = 'skipped (no delivery_check_file)'
+        result['checks']['delivery_check'] = 'skipped (no delivery_check_file/cmd)'
 
     if not cfg.get('skip_tests') and cfg.get('test_cmd'):
         tests = find_affected(root, changed, cfg.get('test_globs') or [])

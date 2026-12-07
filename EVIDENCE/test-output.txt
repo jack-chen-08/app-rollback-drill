@@ -15,6 +15,6 @@ test_dry_run_shows_env_driven_version_switch (test_drill.TestRunner.test_dry_run
 Rework round 1, item 2: the printed line must show API_TAG=v2. ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.009s
+Ran 14 tests in 0.008s
 
 OK
