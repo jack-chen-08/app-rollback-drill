@@ -1,0 +1,20 @@
+{
+  "test_cmd": "python3 -m unittest discover -s tests -v",
+  "test_timeout": 120,
+  "test_globs": [
+    "tests/",
+    "test_",
+    "_test.",
+    ".test.",
+    ".spec.",
+    "__tests__/"
+  ],
+  "docs_globs": [
+    "*.md"
+  ],
+  "skip_docs": false,
+  "skip_tests": false,
+  "allow_no_tests": false,
+  "delivery_check_file": null,
+  "test_output": "EVIDENCE/test-output.txt"
+}
