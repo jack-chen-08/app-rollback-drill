@@ -284,6 +284,34 @@ def docs_main(argv):
 
 
 def pre_push_main(argv):
+    code = _pre_push_main_impl(argv)
+    try:
+        root = repo_root(_root_from_argv(argv))
+        d = Path(root) / '.git' / 'delivery-gate'
+        d.mkdir(parents=True, exist_ok=True)
+        event = {
+            'ts': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),
+            'code': code,
+            'branch': git(root, 'rev-parse', '--abbrev-ref', 'HEAD')[1].strip(),
+            'head': git(root, 'rev-parse', '--short', 'HEAD')[1].strip(),
+        }
+        with open(d / 'events.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + '\n')
+    except Exception:
+        pass
+    return code
+
+
+def _root_from_argv(argv):
+    for i, a in enumerate(argv):
+        if a == '--root' and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith('--root='):
+            return a.split('=', 1)[1]
+    return '.'
+
+
+def _pre_push_main_impl(argv):
     ap = argparse.ArgumentParser(prog='gate.py pre-push')
     ap.add_argument('--root', default='.')
     ap.add_argument('--json', action='store_true')
