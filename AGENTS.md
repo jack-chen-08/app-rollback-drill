@@ -35,7 +35,7 @@ python3 scripts/delivery_gate/docs_check.py --all
 - 验收证据：`EVIDENCE/`
 - 交付说明：`DELIVERY.md`
 - 验收对照：`docs/ACCEPTANCE.md` 或 `EVIDENCE/ACCEPTANCE.md`
-- 测试输出：`EVIDENCE/test-output.txt`（门禁覆盖写）
+- 测试输出：`.git/delivery-gate/test-output.txt`（门禁覆盖写，不进仓）
 
 ## 4. 退出码
 

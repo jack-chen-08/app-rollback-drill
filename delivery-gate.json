@@ -16,5 +16,5 @@
   "skip_tests": false,
   "allow_no_tests": false,
   "delivery_check_file": "EVIDENCE/delivery_check.md",
-  "test_output": "EVIDENCE/test-output.txt"
+  "test_output": ".git/delivery-gate/test-output.txt"
 }

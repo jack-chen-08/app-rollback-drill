@@ -95,7 +95,7 @@ def load_config(root):
         'skip_docs': False,
         'skip_tests': False,
         'delivery_check_file': None,
-        'test_output': 'EVIDENCE/test-output.txt',
+        'test_output': '.git/delivery-gate/test-output.txt',
         'allow_no_tests': False,
     }
     if not p.exists():
